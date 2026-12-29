@@ -67,9 +67,9 @@ function kiyo_store_background_request(): bool {
 
 function kiyo_language_from_url(string $url): string {
     parse_str((string) wp_parse_url($url, PHP_URL_QUERY), $query);
-    $plain_language = $query['kiyo_lang'] ?? '';
-    if (!get_option('permalink_structure') && in_array($plain_language, ['ar', 'en'], true)) {
-        return $plain_language;
+    $requested_language = $query['kiyo_lang'] ?? '';
+    if (in_array($requested_language, ['ar', 'en'], true)) {
+        return $requested_language;
     }
     $request_path = wp_parse_url($url, PHP_URL_PATH);
     $home_path = wp_parse_url(get_option('home'), PHP_URL_PATH);
@@ -124,7 +124,7 @@ function kiyo_locale_url(string $url, string $language): string {
     $query = isset($parts['query']) ? '?' . $parts['query'] : '';
     $fragment = isset($parts['fragment']) ? '#' . $parts['fragment'] : '';
 
-    return $origin . $port . $base . '/' . $language . '/' . $path . $query . $fragment;
+    return remove_query_arg('kiyo_lang', $origin . $port . $base . '/' . $language . '/' . $path . $query . $fragment);
 }
 
 add_filter('rewrite_rules_array', function (array $rules): array {
