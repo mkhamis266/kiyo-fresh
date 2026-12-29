@@ -66,11 +66,6 @@ function kiyo_store_background_request(): bool {
 }
 
 function kiyo_language_from_url(string $url): string {
-    parse_str((string) wp_parse_url($url, PHP_URL_QUERY), $query);
-    $requested_language = $query['kiyo_lang'] ?? '';
-    if (in_array($requested_language, ['ar', 'en'], true)) {
-        return $requested_language;
-    }
     $request_path = wp_parse_url($url, PHP_URL_PATH);
     $home_path = wp_parse_url(get_option('home'), PHP_URL_PATH);
     $base = rtrim((string) $home_path, '/');
@@ -81,7 +76,10 @@ function kiyo_language_from_url(string $url): string {
         }
     }
 
-    return '';
+    // Keep query-based language selection for URLs without a language prefix.
+    parse_str((string) wp_parse_url($url, PHP_URL_QUERY), $query);
+    $requested_language = $query['kiyo_lang'] ?? '';
+    return in_array($requested_language, ['ar', 'en'], true) ? $requested_language : '';
 }
 
 function kiyo_default_content_language(): string {
