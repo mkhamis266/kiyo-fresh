@@ -379,6 +379,7 @@ add_action('woocommerce_single_product_summary', function () {
 }, 4);
 
 function kiyo_store_render_product_summary(): void {
+    global $product;
     $copy = kiyo_store_current_copy();
     if (!$copy) return;
     ?>
@@ -386,6 +387,9 @@ function kiyo_store_render_product_summary(): void {
     <div class="woocommerce-product-details__short-description">
         <p><?php kiyo_out(...$copy['summary']); ?></p>
     </div>
+    <?php if ($product instanceof WC_Product && $product->get_price() === '' && !$product->is_purchasable()) : ?>
+        <p class="kiyo-product-availability"><?php kiyo_out('This product is not available to order yet. The price has not been set.', 'المنتج ده لسه مش متاح للطلب. السعر لسه ما اتحددش.'); ?></p>
+    <?php endif; ?>
     <?php
 }
 

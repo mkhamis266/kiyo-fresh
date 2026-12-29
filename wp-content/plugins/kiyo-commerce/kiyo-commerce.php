@@ -5,6 +5,9 @@
  * Requires PHP: 8.1
  */
 defined('ABSPATH') || exit;
+
+add_filter('wp_mail_from', static fn() => 'support@kiyoeg.com', 99);
+
 add_action('init', function () {
     register_post_type('kiyo_clip', [
         'label'=>'KIYO community videos','public'=>false,'show_ui'=>true,
@@ -39,6 +42,19 @@ add_action('woocommerce_after_checkout_validation', function ($data,$errors) {
 add_action('woocommerce_checkout_create_order',function($order){
     $order->update_meta_data('_kiyo_locale',determine_locale());
 });
+
+function kiyo_customer_order_received_subject($subject, $order, $email) {
+    if (!$order instanceof WC_Order
+        || !preg_match('/^ar(?:[_-]|$)/i', (string) $order->get_meta('_kiyo_locale'))
+        || $subject !== $email->format_string('Your {site_title} order has been received!')) {
+        return $subject;
+    }
+
+    return $email->format_string('تم استلام طلبك من {site_title}!');
+}
+add_filter('woocommerce_email_subject_customer_processing_order', 'kiyo_customer_order_received_subject', 10, 3);
+add_filter('woocommerce_email_subject_customer_on_hold_order', 'kiyo_customer_order_received_subject', 10, 3);
+
 add_action('woocommerce_widget_shopping_cart_before_buttons',function(){
     $packages=WC()->cart->get_shipping_packages();
     if(count($packages)!==1) return;

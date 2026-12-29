@@ -55,7 +55,7 @@ $kit_image = $kit && $kit->is_visible() && $kit->get_image_id();
     'heading' => kiyo_text('Drag and judge for yourself', 'اسحب وإنت اللي تحكم'),
     'highlight' => kiyo_text('for yourself', 'اللي تحكم'),
     'eyebrow' => kiyo_text('Before · After', 'قبل · بعد'),
-    'description' => kiyo_text('Compare six materials before and after cleaning. Swipe left or right to explore.', 'تجربة حقيقية على ست خامات بنفس الخطوات الخمس، والصور من غير فلتر. اسحب يمين وشمال'),
+    'description' => kiyo_text('Compare six materials before and after cleaning. Swipe left or right to explore.', 'تجربة حقيقية على ست خامات بنفس الخطوات الخمس، والصور من غير فلتر. اسحب يمين وشمال.'),
     'id' => 'results',
     'autoplay' => true,
 ]); ?>

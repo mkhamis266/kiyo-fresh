@@ -35,6 +35,10 @@ while (have_posts()) :
     $policy_html = $protected ? get_the_password_form() : ($has_content ? apply_filters('the_content', $body) : kiyo_policy_starter_content($starter[2] ?? []));
     $policy_date = get_post_meta(get_the_ID(), 'kiyo_policy_date', true);
     [$content, $sections] = $protected ? [$policy_html, []] : kiyo_content_policy_sections($policy_html);
+    $shipping_help_heading = $shipping && !$protected ? kiyo_text('A question about your order?', 'عندك سؤال عن طلبك؟') : '';
+    if ($shipping_help_heading !== '') {
+        $sections[] = ['anchor' => 'kiyo-shipping-order-help', 'label' => $shipping_help_heading];
+    }
     $toc_label = kiyo_text('Contents', 'محتويات الصفحة');
     $whatsapp_url = function_exists('kiyo_whatsapp_url') ? kiyo_whatsapp_url() : get_theme_mod('kiyo_whatsapp');
     $help_url = $whatsapp_url ?: ((function_exists('kiyo_contact_url') ? kiyo_contact_url() : '') ?: '#contact');
@@ -107,7 +111,7 @@ while (have_posts()) :
                 <div class="shell">
                     <?php if ($shipping) : ?>
                         <div>
-                            <h2><?php kiyo_out('Have a question about your order?', 'عندك سؤال عن طلبك؟'); ?></h2>
+                            <h2 id="kiyo-shipping-order-help" class="kiyo-policy-section"><?php echo esc_html($shipping_help_heading); ?></h2>
                             <p><?php kiyo_out('Send us your order number so we can help.', 'ابعتلنا رقم الطلب علشان نقدر نساعدك.'); ?></p>
                         </div>
                     <?php elseif ($featured_policy) : ?>

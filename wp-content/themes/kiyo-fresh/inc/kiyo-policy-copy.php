@@ -5,22 +5,22 @@ defined('ABSPATH') || exit;
 function kiyo_policy_starter(string $key): array {
     $policies = [
         'returns-exchange-policy' => [
-            ['We want you to be happy with your order. If something is wrong, get in touch and we’ll help.', 'عايزينك تكون راضي عن طلبك. لو في أي مشكلة، كلّمنا ونحلّها معاك.'],
+            ['We want you to be happy with your order. If anything is wrong, talk to us and we\'ll sort it out together.', 'عايزينك تكون راضي عن طلبك. لو في أي مشكلة، كلّمنا ونحلّها معاك.'],
             [
                 ['From delivery to request a return or exchange', 'من استلام الطلب للاسترجاع أو الاستبدال', '14 days', '14 يوم'],
                 ['To report a damaged or incorrect item', 'للإبلاغ عن منتج تالف أو غلط', '72 hours', '72 ساعة'],
                 ['Unused and in its original condition', 'وغير مستخدم وفي حالته الأصلية', 'Sealed', 'مقفول'],
             ],
             [
-                ['Returns and exchanges', 'الاسترجاع والاستبدال', [
-                    'We accept returns or exchanges within 14 days of delivery if the item is unused, sealed and in its original condition.',
-                    'Opened or used cleaning products can only be returned or exchanged if they arrived damaged or defective.',
+                ['Returns & Exchanges', 'الاسترجاع والاستبدال', [
+                    'We accept returns or exchanges within 14 days of receiving your order, provided the product is unused, sealed, and in its original condition.',
+                    'Because of the nature of the products, cleaning products that have been opened or used can\'t be returned or exchanged, unless they arrived damaged or defective.',
                 ], [
                     'بنقبل الاسترجاع أو الاستبدال خلال 14 يوم من استلام الطلب، بشرط إن المنتج غير مستخدم، ومقفول، وفي حالته الأصلية.',
                     'بسبب طبيعة المنتجات، منتجات التنظيف اللي اتفتحت أو اتستخدمت مش بتتسترجع ولا بتتبدّل، إلا لو وصلتلك تالفة أو فيها عيب.',
                 ]],
-                ['Damaged or incorrect item', 'منتج تالف أو غلط', [
-                    'If your item is damaged, defective or different from what you ordered, contact us within 72 hours of delivery with photos or a video. We’ll arrange a suitable exchange or refund.',
+                ['Damaged or wrong item', 'منتج تالف أو غلط', [
+                    'If you receive a damaged or defective product, or not what you ordered, talk to us within 72 hours of receiving it and send us photos or a video of the problem. We\'ll arrange a suitable exchange or refund with you.',
                     'Your rights under Egyptian consumer protection law still apply.',
                 ], [
                     'لو استلمت منتج تالف، أو فيه عيب، أو مش اللي طلبته، كلّمنا خلال 72 ساعة من الاستلام وابعتلنا صور أو فيديو للمشكلة. هنرتّب معاك استبدال أو استرداد مناسب.',
@@ -33,7 +33,7 @@ function kiyo_policy_starter(string $key): array {
                     'بعد ما نستلم المرتجع ونراجعه ونوافق عليه، بنرجّع المبلغ المستحق بنفس طريقة الدفع. لو الدفع كان كاش عند الاستلام، هنتفق معاك على طريقة الاسترداد.',
                     'مصاريف الشحن غالبًا مش بتتسترد، وممكن تتحمّل مصاريف شحن المرتجع حسب سبب الإرجاع.',
                 ]],
-                ['How to request a return', 'إزاي تطلب استرجاع؟',
+                ['How do I request a return?', 'إزاي تطلب استرجاع؟',
                     'Contact our team with your order number, the item you want to return, the reason for the return, and photos or a video if there’s a problem.',
                     'كلّم فريقنا وابعت رقم الطلب، والمنتج اللي عايز ترجّعه، وسبب الإرجاع، وصور أو فيديو لو في مشكلة.',
                     [
@@ -158,7 +158,7 @@ function kiyo_shipping_policy_copy(): array {
     $fee_ar = $rates ? "الشحن لباقي المحافظات $standard جنيه، وللإسكندرية $alexandria جنيه. " : '';
 
     return [
-        ['Estimated delivery times, shipping fees and how to get help with your KIYO order.', 'اعرف طلبك هيوصل إمتى، ومصاريف الشحن، وإزاي تتابع طلبك معانا.'],
+        ['Fast, reliable delivery is part of the experience. And clean shoes shouldn\'t have to wait.', 'التوصيل السريع والموثوق جزء من التجربة. وكوتشي نضيف مينفعش يستنى.'],
         [
             ['Cairo, Giza and Alexandria', 'القاهرة والجيزة والإسكندرية', '2–5 business days', '٢–٥ أيام عمل'],
             ['Other governorates', 'باقي المحافظات', '2–7 business days', '٢–٧ أيام عمل'],
@@ -168,9 +168,9 @@ function kiyo_shipping_policy_copy(): array {
         ],
         [
             ['Delivery times', 'مواعيد التوصيل', 'Estimated delivery takes 2–5 business days in Cairo, Giza and Alexandria, and 2–7 business days in other governorates.', 'المدة المتوقعة للتوصيل من ٢ لـ٥ أيام عمل في القاهرة والجيزة والإسكندرية، ومن ٢ لـ٧ أيام عمل في باقي المحافظات.'],
-            ['Shipping fees and payment', 'مصاريف الشحن والدفع', $fee_en . 'Enter your delivery address at checkout to see the shipping fee before you confirm your order. Cash on delivery is shown at checkout when available.', $fee_ar . 'اكتب عنوان التوصيل علشان تشوف مصاريف الشحن قبل ما تأكّد الطلب. لو الدفع عند الاستلام متاح لطلبك، هتلاقيه ضمن طرق الدفع.'],
-            ['Order updates', 'تحديثات الطلب', 'You may receive an update after your order ships. If it includes tracking details, use them to follow your shipment.', 'بعد شحن الطلب ممكن توصلك رسالة بتحديث الشحنة. لو الرسالة فيها بيانات التتبّع، تقدر تستخدمها علشان تتابع طلبك.'],
-            ['Missed delivery', 'لو التوصيل ما تمّش', 'If the courier cannot reach you, they may call or make another delivery attempt. If you need help, contact us with your order number.', 'لو المندوب ما قدرش يوصلك، ممكن يتصل بيك أو يحاول يوصّل الطلب مرة تانية. لو محتاج مساعدة، كلّمنا برقم الطلب.'],
+            ['Shipping fees', 'مصاريف الشحن', $fee_en . 'Enter your delivery address at checkout to see the shipping fee before you confirm your order. Cash on delivery is shown at checkout when available.', $fee_ar . 'اكتب عنوان التوصيل علشان تشوف مصاريف الشحن قبل ما تأكّد الطلب. لو الدفع عند الاستلام متاح لطلبك، هتلاقيه ضمن طرق الدفع.'],
+            ['Order updates', 'تحديثات الطلب', 'Once your order is confirmed and shipped, you may receive a message with an order update or tracking details, so you can follow your shipment.', 'بعد ما طلبك يتأكد ويتشحن، ممكن توصلك رسالة بتحديث الطلب أو بيانات التتبّع، علشان تتابع شحنتك.'],
+            ["If delivery doesn't happen", 'لو التوصيل ماتمّش', 'If the courier cannot reach you, they may call or make another delivery attempt. If you need help, contact us with your order number.', 'لو المندوب ما قدرش يوصلك، ممكن يتصل بيك أو يحاول يوصّل الطلب مرة تانية. لو محتاج مساعدة، كلّمنا برقم الطلب.'],
         ],
     ];
 }

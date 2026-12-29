@@ -96,6 +96,11 @@ function kiyo_footer_help_links(): array {
         }
         if ($url === '' || $url === '#') {
             $url = $key === 'contact' ? kiyo_contact_url() : ($policies[$key]['url'] ?? '');
+            if ($key === 'returns-exchange-policy' && $url === '') {
+                // The published Returns template has bilingual policy copy when the editor is empty.
+                $page = kiyo_content_find_policy_page($key);
+                $url = $page ? kiyo_localized_page_link($page->ID) : '';
+            }
         }
         if ($url) {
             $links[$key] = ['label' => kiyo_text(...$labels), 'url' => $url];

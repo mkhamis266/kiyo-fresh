@@ -1,3 +1,7 @@
+@media (min-width: 961px) {
+    html:lang(en) .site-header { line-height: 1.6; }
+}
+
 .kiyo-home-button {
     display: inline-flex;
     align-items: center;
@@ -252,6 +256,12 @@
     line-height: 1.13;
 }
 .kiyo-approved-hero[dir="rtl"] h1 { letter-spacing: normal; }
+@media (min-width: 761px) {
+    .kiyo-approved-hero[dir="ltr"] h1 {
+        font-size: clamp(2.5rem, 3.7vw, 2.9375rem);
+        line-height: 1.12;
+    }
+}
 .kiyo-approved-hero-copy h1 span {
     display: inline-block;
     padding-inline: .09em;
@@ -467,6 +477,7 @@
     .kiyo-home > .kiyo-approved-hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "copy" "media" "actions" "contents"; row-gap: .9rem; padding-block: 1.5rem 2rem; }
     .kiyo-hero-content { display: contents; }
     .kiyo-approved-hero-copy h1 { font-size: 2rem; }
+    .kiyo-approved-hero[dir="ltr"] h1 { line-height: 1.15; }
     .kiyo-approved-hero-copy p:last-child { margin-block-end: 0; }
     .kiyo-approved-hero-media { min-height: 0; aspect-ratio: 4 / 3; border-radius: 26px; padding-block: 5%; }
     .kiyo-approved-hero-actions .kiyo-home-button { flex: 1; }

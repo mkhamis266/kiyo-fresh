@@ -141,7 +141,11 @@ add_filter('rewrite_rules_array', function (array $rules): array {
 });
 
 add_action('wp_loaded', function () {
-    $routing = kiyo_has_translation_plugin() ? 'plugin' : 'fallback';
+    $routing = 'plugin';
+    if (!kiyo_has_translation_plugin()) {
+        // Refresh previously cached rules and refresh again when WooCommerce registers products.
+        $routing = post_type_exists('product') ? 'fallback-v2-products' : 'fallback-v2';
+    }
     if (get_option('kiyo_locale_rewrites') !== $routing) {
         flush_rewrite_rules(false);
         update_option('kiyo_locale_rewrites', $routing, false);
