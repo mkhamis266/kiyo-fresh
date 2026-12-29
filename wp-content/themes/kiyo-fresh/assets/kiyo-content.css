@@ -1,0 +1,244 @@
+.kiyo-content {
+  --kiyo-content-cloud: #f2f7f7;
+  --kiyo-content-aqua: #e1f6f8;
+  --kiyo-content-peach: #ffebdf;
+  --kiyo-content-line: #d5e2e4;
+  --kiyo-content-muted: #566d72;
+}
+
+.kiyo-about-hero,
+.kiyo-policy-layout {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.kiyo-about-hero {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+}
+
+.kiyo-about-mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+
+.kiyo-about-mosaic > * {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: clamp(1.25rem, 3vw, 2.25rem);
+  overflow: hidden;
+}
+
+.kiyo-about-mosaic > img { height: 100%; object-fit: cover; }
+.kiyo-about-logo { background: var(--kiyo-content-aqua); padding: 12%; }
+.kiyo-about-tagline { background: var(--ink); color: #fff; text-align: center; padding: 1rem; font-weight: 800; }
+
+.kiyo-about-why { background: var(--ink); color: #fff; }
+.kiyo-about-why p:last-child { font-size: clamp(1.5rem, 4vw, 2.6rem); margin-block: 0; }
+
+.kiyo-content-actions,
+.kiyo-content-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.kiyo-content .button,
+.kiyo-about-social a,
+.kiyo-policy-related a,
+.kiyo-policy-section-list a {
+  min-block-size: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.kiyo-content .button { min-block-size: 52px; }
+.kiyo-content-cards { list-style: none; padding: 0; }
+.kiyo-content-cards > * { flex: 1 1 13rem; min-width: 0; }
+.kiyo-about-box li,
+.kiyo-about-statements article {
+  background: var(--kiyo-content-aqua);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  font-weight: 700;
+}
+
+.kiyo-about-box span { display: block; color: var(--kiyo-content-muted); }
+.kiyo-about-statements p { margin-block-end: 0; font-weight: 400; }
+.kiyo-content-banner { background: var(--kiyo-content-peach); }
+.kiyo-about-social { list-style: none; padding: 0; margin-block-end: 0; }
+.kiyo-about-social a { border: 1px solid currentColor; border-radius: 2rem; padding: .25rem 1rem; text-decoration: none; }
+
+.kiyo-policy-date { color: var(--kiyo-content-muted); }
+.kiyo-policy-layout.has-toc { grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr); align-items: start; }
+.kiyo-policy-toc {
+  padding: 1rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--kiyo-content-line);
+  background: #fff;
+}
+
+.kiyo-policy-toc-desktop { position: sticky; inset-block-start: 7rem; max-block-size: calc(100dvh - 8rem); overflow: auto; }
+.kiyo-policy-toc-mobile { display: none; }
+.kiyo-policy-toc-title { font-weight: 800; margin-block: 0 .4rem; }
+.kiyo-policy-section-list { margin-block: 0; padding-inline-start: 1.4rem; }
+.kiyo-policy-section-list a { text-underline-offset: .18em; overflow-wrap: anywhere; }
+.kiyo-policy-editor { counter-reset: kiyo-policy-section; min-width: 0; overflow-wrap: anywhere; }
+.kiyo-policy-section { scroll-margin-block-start: 7rem; counter-increment: kiyo-policy-section; }
+.kiyo-policy-section::before { content: counter(kiyo-policy-section) '. '; }
+.kiyo-policy-editor .kiyo-policy-at-a-glance { padding: 1.25rem; border-radius: 1.25rem; background: var(--kiyo-content-aqua); }
+.kiyo-policy-related a { min-block-size: 64px; width: 100%; padding: 1rem; border-radius: 1.25rem; background: var(--kiyo-content-cloud); }
+
+@media (max-width: 720px) {
+  .kiyo-about-hero, .kiyo-policy-layout.has-toc { grid-template-columns: minmax(0, 1fr); }
+  .kiyo-policy-toc-desktop { display: none; }
+  .kiyo-policy-toc-mobile { display: block; }
+  .kiyo-policy-toc-mobile summary { align-content: center; min-block-size: 44px; }
+}
+
+.kiyo-about h2 { font-size: 1.75rem; font-weight: 700; }
+.kiyo-policy h2 { font-size: 1.5rem; font-weight: 700; }
+.kiyo-content :is(p, li) { line-height: 1.7; }
+.kiyo-about-photo-pending {
+  border: 2px dashed #55d3db;
+  background: var(--kiyo-content-cloud);
+  text-align: center;
+  padding: .75rem;
+}
+
+.kiyo-policy-summary { margin: 0; }
+.kiyo-policy-summary li {
+  padding: 1.25rem 1.5rem;
+  border-radius: 1.25rem;
+  background: var(--kiyo-content-aqua);
+}
+.kiyo-policy-summary :is(strong, span) { display: block; }
+.kiyo-policy-summary strong { font-size: 1.25rem; }
+
+/* About and policy artboards */
+.kiyo-about-why { text-align: center; }
+.kiyo-policy-layout.has-toc { gap: clamp(1.5rem, 4.4vw, 3.5rem); }
+.kiyo-content h2::after { display: none; }
+.kiyo-about-box h3 { font-size: 1.1875rem; font-weight: 700; margin-block: .5rem; }
+.kiyo-about-box p { font-size: 1rem; font-weight: 400; }
+
+.kiyo-policy-featured .kiyo-policy-date {
+  display: inline-block;
+  margin-block: .75rem 0;
+  padding: .35rem .875rem;
+  border-radius: 2rem;
+  background: #fff;
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.kiyo-policy-featured .kiyo-policy-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-block-start: clamp(1.5rem, 3vw, 2rem);
+}
+
+.kiyo-policy-featured .kiyo-policy-summary li {
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  background: #fff;
+  border-radius: 1.5rem;
+}
+
+.kiyo-policy-featured .kiyo-policy-summary strong { font-size: clamp(1.125rem, 2vw, 1.5rem); }
+.kiyo-policy-featured .kiyo-policy-summary span { color: var(--kiyo-content-muted); }
+.kiyo-policy-featured .kiyo-policy-section-list {
+  list-style: none;
+  padding: 0;
+  counter-reset: policy-toc;
+}
+
+.kiyo-policy-featured .kiyo-policy-section-list li { counter-increment: policy-toc; }
+.kiyo-policy-featured .kiyo-policy-section-list a { gap: .65rem; text-decoration: none; }
+.kiyo-policy-featured .kiyo-policy-section-list a:hover { text-decoration: underline; }
+.kiyo-policy-featured .kiyo-policy-section-list a::before {
+  content: counter(policy-toc, decimal-leading-zero) / "";
+  color: var(--kiyo-content-muted);
+  font-size: .75rem;
+  font-weight: 800;
+}
+
+.kiyo-policy-featured .kiyo-policy-section {
+  margin-block: 2rem .85rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--kiyo-content-line);
+  line-height: 1.4;
+}
+
+.kiyo-policy-featured .kiyo-policy-section:first-child { margin-block-start: 0; padding-block-start: 0; border: 0; }
+.kiyo-policy-featured .kiyo-policy-section::before {
+  content: counter(kiyo-policy-section) / "";
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  margin-inline-end: .75rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 1rem;
+  vertical-align: middle;
+}
+
+.kiyo-policy-featured .kiyo-policy-editor p { color: var(--kiyo-content-muted); }
+.kiyo-policy-featured .kiyo-content-banner { background: var(--kiyo-content-aqua); }
+.kiyo-policy-featured .kiyo-content-banner .shell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.kiyo-policy-featured .kiyo-content-banner h2 { margin-block-end: .4rem; }
+.kiyo-policy-featured .kiyo-content-banner p { margin: 0; }
+
+.kiyo-policy-overview {
+  max-inline-size: 60rem;
+  margin-block-start: clamp(1.5rem, 3vw, 2rem);
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border-radius: 1.5rem;
+  background: #fff;
+}
+
+.kiyo-policy-overview h2 { margin-block: 0 .65rem; font-size: 1.125rem; }
+.kiyo-policy-overview ul { display: grid; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+.kiyo-policy-overview li { display: flex; gap: .65rem; color: var(--kiyo-content-muted); }
+.kiyo-policy-overview li span { color: var(--ink); font-weight: 800; }
+
+.kiyo-policy-returns .kiyo-policy-summary strong {
+  display: inline;
+  background: linear-gradient(transparent 73%, var(--aqua) 73%, var(--aqua) 94%, transparent 94%);
+  box-decoration-break: clone;
+}
+
+.kiyo-policy-returns .kiyo-policy-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  padding-inline-start: 0;
+  list-style-position: inside;
+}
+
+.kiyo-policy-steps li {
+  padding: .9rem 1rem;
+  border-radius: 1rem;
+  background: var(--kiyo-content-cloud);
+}
+
+.kiyo-policy-steps li::marker { font-weight: 800; }
+
+@media (max-width: 720px) {
+  .kiyo-policy-featured .kiyo-policy-summary { grid-template-columns: minmax(0, 1fr); }
+  .kiyo-policy-returns .kiyo-policy-steps { grid-template-columns: minmax(0, 1fr); }
+  .kiyo-policy-featured .kiyo-policy-toc-mobile { padding-block: .35rem; }
+  .kiyo-policy-featured .kiyo-content-banner .button { justify-content: center; }
+}

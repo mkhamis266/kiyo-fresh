@@ -1,0 +1,402 @@
+:root {
+    --kiyo-teal: #00434c;
+    --kiyo-aqua: #55d3db;
+    --kiyo-aqua-tint: #e1f6f8;
+    --kiyo-orange: #fa834b;
+    --kiyo-orange-ink: #00262c;
+    --kiyo-peach: #ffebdf;
+    --kiyo-cloud: #f2f7f7;
+    --kiyo-slate: #34494e;
+    --kiyo-muted: #566d72;
+    --kiyo-line: #d5e2e4;
+    --kiyo-title-size: 1.75rem;
+    --kiyo-section-space: 21px;
+    --ink: var(--kiyo-teal);
+    --aqua: var(--kiyo-aqua);
+    --primary: var(--kiyo-orange);
+    --primary-ink: var(--kiyo-orange-ink);
+}
+
+body { font-family: Montserrat, system-ui, sans-serif; font-size: 16px; line-height: 1.7; }
+[dir="rtl"] body { font-family: Tajawal, system-ui, sans-serif; line-height: 1.7; }
+[dir="rtl"] h1 { font-weight: 800; }
+[dir="ltr"] h1 { font-weight: 700; }
+.section { padding-block: var(--kiyo-section-space); }
+.eyebrow, .kiyo-cart-count { font-family: Montserrat, system-ui, sans-serif; }
+.eyebrow { letter-spacing: .2rem; font-weight: 700; }
+.button { min-block-size: 52px; align-content: center; }
+.kiyo-highlight {
+    background: linear-gradient(transparent 64%, var(--kiyo-aqua) 64%, var(--kiyo-aqua) 92%, transparent 92%);
+}
+.site-header .header-icon svg, .mobile-navigation .header-icon svg { stroke-width: 1.8; }
+.site-header .header-language a { border-color: currentColor; }
+.site-header .header-brand { display: grid; align-items: center; min-block-size: 44px; }
+.site-header .header-brand img { width: clamp(6.25rem, 9vw, 9rem); }
+
+.kiyo-language-link {
+    display: inline-grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: .55rem;
+    border: 1px solid var(--kiyo-teal);
+    border-radius: 999px;
+    text-decoration: none;
+}
+
+.header-icon[data-bag] { position: relative; }
+.kiyo-cart-count {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    min-width: 1.2rem;
+    line-height: 1.2rem;
+    padding-inline: .18rem;
+    border-radius: 999px;
+    background: var(--kiyo-orange);
+    color: var(--kiyo-orange-ink);
+    font-size: .68rem;
+    text-align: center;
+}
+
+.site-footer {
+    background: var(--kiyo-teal);
+    padding-block: clamp(2rem, 4.2vw, 5rem) clamp(1rem, 2vw, 2rem);
+    text-align: center;
+}
+
+.site-footer > .shell {
+    width: min(100rem, calc(100% - clamp(2rem, 8vw, 10rem)));
+}
+
+.site-footer a {
+    color: inherit;
+    text-decoration: none;
+    text-underline-offset: .2em;
+}
+
+.site-footer a:hover { text-decoration: underline; }
+
+.kiyo-footer-wordmark {
+    font-family: Montserrat, system-ui, sans-serif;
+    font-size: clamp(1.5rem, 2vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: .08em;
+}
+
+.kiyo-footer-brand p {
+    margin-block: .6rem 0;
+    color: var(--kiyo-aqua-tint);
+}
+
+.kiyo-footer-links,
+.kiyo-footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+}
+
+.kiyo-footer-links {
+    gap: 0 clamp(1rem, 2.25vw, 2.75rem);
+    margin-block: clamp(.875rem, 1.8vw, 1.75rem) 0;
+    font-size: clamp(.875rem, 1.1vw, 1.25rem);
+    font-weight: 700;
+}
+
+.kiyo-footer-links a,
+.kiyo-footer-social a,
+.kiyo-footer-signoff a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 44px;
+}
+
+.kiyo-footer-newsletter {
+    max-inline-size: 43.75rem;
+    margin: clamp(.75rem, 1.6vw, 1.75rem) auto 0;
+}
+
+.kiyo-footer-newsletter-form form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .75rem;
+}
+
+.kiyo-footer-newsletter-form input[type="email"],
+.kiyo-footer-newsletter-form button {
+    min-block-size: clamp(45px, 4vw, 65px);
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+}
+
+.kiyo-footer-newsletter-form input[type="email"] {
+    inline-size: 100%;
+    min-inline-size: 0;
+    background: #fff;
+    color: var(--kiyo-teal);
+    padding-inline: clamp(1rem, 1.5vw, 1.75rem);
+}
+
+.kiyo-footer-newsletter-form button {
+    padding-inline: clamp(1.5rem, 2.2vw, 2.5rem);
+    background: var(--kiyo-orange);
+    color: var(--kiyo-orange-ink);
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.kiyo-footer-newsletter-form .kiyo-newsletter-status { margin: .65rem 0 0; }
+
+.kiyo-footer-social {
+    column-gap: clamp(1rem, 1.4vw, 1.625rem);
+    margin-block: clamp(.75rem, 1.5vw, 1.75rem) 0;
+}
+
+.kiyo-footer-signoff {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: clamp(1rem, 1.5vw, 1.75rem);
+    margin-block-start: clamp(1.125rem, 2.25vw, 2.75rem);
+    border-block-start: 1px solid #ffffff30;
+    padding-block-start: clamp(.75rem, 1.15vw, 1.375rem);
+}
+
+.kiyo-footer-signoff small { font-size: inherit; }
+.site-footer :is(a, button, input):focus-visible { outline-color: var(--kiyo-aqua); }
+
+.kiyo-faq {
+    display: grid;
+    grid-template-columns: minmax(9rem, 1fr) minmax(0, 3.35fr);
+    align-items: start;
+    gap: 1rem 2.5rem;
+    scroll-margin-block-start: 6rem;
+}
+.kiyo-faq h2, .kiyo-before-after h2 { font-size: var(--kiyo-title-size); font-weight: 700; }
+.kiyo-faq h2::after, .kiyo-before-after h2::after { content: none; }
+.kiyo-faq-list { display: grid; gap: .625rem; min-inline-size: 0; }
+.kiyo-faq-list details {
+    border: 1px solid var(--kiyo-line);
+    border-radius: 1rem;
+    background: #fff;
+    padding: 0;
+}
+.kiyo-faq-list details[open] { border-color: var(--kiyo-aqua); }
+.kiyo-faq-list summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem;
+    min-block-size: 4.5rem;
+    padding: .875rem 1.25rem;
+    list-style: none;
+    border-radius: inherit;
+    color: var(--kiyo-teal);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.45;
+    cursor: pointer;
+}
+.kiyo-faq-list summary::-webkit-details-marker { display: none; }
+.kiyo-faq-icon {
+    position: relative;
+    flex: 0 0 2rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--kiyo-aqua-tint);
+}
+.kiyo-faq-icon::before, .kiyo-faq-icon::after {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: .6rem;
+    height: 1.8px;
+    background: currentColor;
+    content: '';
+    transform: translate(-50%, -50%);
+}
+.kiyo-faq-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+.kiyo-faq-list details[open] .kiyo-faq-icon::after { content: none; }
+.kiyo-faq-answer { padding: 0 1.25rem 1rem; color: var(--kiyo-slate); }
+.kiyo-faq-answer p { margin: 0; }
+.kiyo-faq-answer p + p { margin-block-start: .65rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports selector(details::details-content) and (interpolate-size: allow-keywords) {
+        .kiyo-faq-list details {
+            interpolate-size: allow-keywords;
+        }
+        .kiyo-faq-list details::details-content {
+            block-size: 0;
+            opacity: 0;
+            overflow: clip;
+            transition: block-size 280ms ease, opacity 220ms ease, content-visibility 280ms allow-discrete;
+        }
+        .kiyo-faq-list details[open]::details-content {
+            block-size: auto;
+            opacity: 1;
+        }
+    }
+}
+
+[data-kiyo-autoplay][hidden],
+[data-kiyo-autoplay][aria-pressed="false"] .kiyo-autoplay-play,
+[data-kiyo-autoplay][aria-pressed="true"] .kiyo-autoplay-pause { display: none; }
+
+.kiyo-before-after { min-inline-size: 0; scroll-margin-block-start: 6rem; }
+.kiyo-comparison-description { color: var(--kiyo-slate); }
+.kiyo-comparison-track {
+    display: flex;
+    gap: .75rem;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--kiyo-muted) var(--kiyo-cloud);
+    list-style: none;
+    margin: 0;
+    padding: 0 0 .35rem;
+}
+.kiyo-comparison-track:focus-visible { outline: 3px solid #087986; outline-offset: 2px; }
+.kiyo-comparison-card {
+    flex: 0 0 clamp(13rem, 31%, 19rem);
+    min-inline-size: 0;
+    scroll-snap-align: start;
+    padding: .75rem;
+    border: 1px solid var(--kiyo-line);
+    border-radius: 20px;
+    background: #fff;
+}
+.kiyo-comparison-card h3 { margin: 0 0 .55rem; font-size: 1rem; }
+.kiyo-comparison-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+.kiyo-comparison-photo { min-inline-size: 0; margin: 0; text-align: center; }
+.kiyo-comparison-photo img, .kiyo-comparison-placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: .65rem;
+    object-fit: cover;
+}
+.kiyo-comparison-placeholder {
+    display: grid;
+    place-items: center;
+    padding: .2rem;
+    border: 1px dashed var(--kiyo-aqua);
+    background: var(--kiyo-aqua-tint);
+    color: var(--kiyo-muted);
+    font-size: .75rem;
+}
+.kiyo-comparison-photo figcaption { margin-block-start: .32rem; font-size: .82rem; color: var(--kiyo-slate); }
+.kiyo-comparison-controls { display: flex; justify-content: center; gap: .65rem; margin-block-start: .6rem; }
+.kiyo-comparison-controls button {
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    border: 1px solid var(--kiyo-teal);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--kiyo-teal);
+}
+.kiyo-comparison-controls button[aria-disabled="true"] { opacity: .45; cursor: default; }
+.kiyo-comparison-controls svg { width: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+[dir="rtl"] .kiyo-comparison-controls svg { transform: scaleX(-1); }
+
+@media (min-width: 961px) {
+    .site-header .header-inner { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+    .site-header .header-brand { grid-column: 1; grid-row: 1; justify-self: start; }
+    .site-header .header-nav { grid-column: 2; grid-row: 1; }
+    .site-header .utility { grid-column: 3; grid-row: 1; }
+    .site-header .header-nav a { display: inline-flex; min-height: 44px; align-items: center; white-space: nowrap; font-size: .9rem; }
+}
+@media (max-width: 700px) {
+    .kiyo-faq { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+    .kiyo-faq h2 { margin-block-end: 0; }
+    .kiyo-faq-list summary { min-block-size: 3.75rem; padding: .65rem 1rem; }
+    .kiyo-faq-answer { padding-inline: 1rem; }
+}
+@media (max-width: 760px) {
+    .site-footer { font-size: .875rem; }
+    .site-footer > .shell { width: calc(100% - 2rem); }
+    .kiyo-footer-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: .5rem;
+    }
+    .kiyo-footer-newsletter-form form {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .625rem;
+    }
+    .kiyo-footer-newsletter-form input[type="email"] { font-size: 1rem; }
+}
+
+/* Shared artboard layout */
+:root { --paper: #fff; }
+.shell { width: min(1216px, calc(100% - clamp(2rem, 5vw, 4rem))); }
+.site-header, .site-header.is-scrolled {
+    background: #fff;
+    box-shadow: 0 1px 0 #eef3f4;
+    backdrop-filter: none;
+}
+.announcement, .announcement.sale-bar { background: #00434c; color: #fff; }
+.site-header .header-inner { min-height: 64px; }
+@media (max-width: 960px) {
+    .site-header.has-menu-drawer .header-inner { direction: inherit; grid-template-columns: minmax(0, 1fr) auto; }
+    .site-header.has-menu-drawer .header-brand { grid-area: 1 / 1; justify-self: start; }
+    .site-header.has-menu-drawer .utility { grid-area: 1 / 2; padding-inline-end: 44px; }
+    .site-header.has-menu-drawer .header-menu-toggle { grid-area: 1 / 2; justify-self: end; z-index: 1; }
+}
+@media (max-width: 480px) {
+    .site-header .header-search, .site-header .utility > a:not([data-bag]) { display: none; }
+}
+
+.kiyo-page-header {
+    padding-block: clamp(1.25rem, 3vw, 2.5rem);
+    background: #f2f7f7;
+}
+
+.kiyo-page-heading {
+    display: grid;
+    gap: .625rem;
+}
+
+.kiyo-page-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem .6rem;
+    font-size: .875rem;
+    color: #566d72;
+}
+
+.kiyo-page-breadcrumb a {
+    color: inherit;
+    text-underline-offset: .2em;
+}
+
+.kiyo-page-heading .kiyo-page-eyebrow {
+    margin: 0;
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+.kiyo-page-header .kiyo-page-heading h1 {
+    margin: 0;
+    font-size: clamp(1.85rem, 3.5vw, 3rem);
+    line-height: 1.25;
+}
+
+.kiyo-page-heading h1 span {
+    background: linear-gradient(transparent 73%, var(--aqua) 73%, var(--aqua) 94%, transparent 94%);
+    box-decoration-break: clone;
+}
+
+.kiyo-page-heading .kiyo-page-description {
+    margin: 0;
+    color: #566d72;
+    line-height: 1.6;
+}

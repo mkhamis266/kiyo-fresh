@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+  <rect width="120" height="90" fill="#D5E2E4"/>
+  <pattern id="a" width="9" height="7" patternUnits="userSpaceOnUse"><path d="M1 3q2-2.5 4 0M5 6.5q2-2.5 4 0" fill="none" stroke="#9FB8BC" stroke-width=".9"/></pattern>
+  <rect width="120" height="90" fill="url(#a)"/>
+  <path d="M6 6H114V84H6Z" fill="none" stroke="#00434C" stroke-width="1.2" stroke-dasharray="4 3"/>
+</svg>
