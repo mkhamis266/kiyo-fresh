@@ -8,6 +8,7 @@ while (have_posts()) :
     $protected = post_password_required();
     $policy_key = kiyo_policy_key(get_post());
     $shipping = $policy_key === 'shipping-policy';
+    $arabic_shipping = $shipping && is_rtl();
     $returns = $policy_key === 'returns-exchange-policy';
     $terms = $policy_key === 'terms';
     $has_overview = $policy_key === 'privacy-policy' || $terms;
@@ -40,13 +41,23 @@ while (have_posts()) :
         $sections[] = ['anchor' => 'kiyo-shipping-order-help', 'label' => $shipping_help_heading];
     }
     $toc_label = kiyo_text('Contents', 'محتويات الصفحة');
+    $mobile_toc = static function () use ($sections, $toc_label): void {
+        ?>
+        <details class="kiyo-policy-toc kiyo-policy-toc-mobile">
+            <summary><?php echo esc_html($toc_label); ?></summary>
+            <nav aria-label="<?php echo esc_attr($toc_label); ?>">
+                <?php kiyo_content_print_policy_sections($sections); ?>
+            </nav>
+        </details>
+        <?php
+    };
     $whatsapp_url = function_exists('kiyo_whatsapp_url') ? kiyo_whatsapp_url() : get_theme_mod('kiyo_whatsapp');
     $help_url = $whatsapp_url ?: ((function_exists('kiyo_contact_url') ? kiyo_contact_url() : '') ?: '#contact');
     $other_policies = array_filter(kiyo_content_policy_urls(), static function ($policy) {
         return $policy['url'] !== get_permalink();
     });
     ?>
-    <main id="main" class="kiyo-content kiyo-policy<?php echo $featured_policy ? ' kiyo-policy-featured' : ''; ?><?php echo $returns ? ' kiyo-policy-returns' : ''; ?>">
+    <main id="main" class="kiyo-content kiyo-policy<?php echo $featured_policy ? ' kiyo-policy-featured' : ''; ?><?php echo $returns ? ' kiyo-policy-returns' : ''; ?><?php echo $arabic_shipping ? ' kiyo-policy-shipping-ar' : ''; ?>">
         <header class="kiyo-page-header">
             <div class="shell">
                 <?php
@@ -55,7 +66,7 @@ while (have_posts()) :
                 get_template_part('template-parts/page-heading', null, [
                     'title' => $heading,
                     'highlight' => $highlight,
-                    'eyebrow' => $shipping ? '' : kiyo_text('', $policy_eyebrow),
+                    'eyebrow' => $arabic_shipping ? $policy_eyebrow : ($shipping ? '' : kiyo_text('', $policy_eyebrow)),
                     'description' => $protected ? '' : ($intro !== '' ? $intro : (isset($starter[0]) ? kiyo_text(...$starter[0]) : '')),
                 ]);
                 ?>
@@ -78,6 +89,7 @@ while (have_posts()) :
                         <?php endforeach; ?>
                     </ul>
                 <?php endif; ?>
+                <?php if ($arabic_shipping && $sections) $mobile_toc(); ?>
             </div>
         </header>
         <?php if (!$featured_policy && !$protected && $starter && !$has_content) : ?>
@@ -92,24 +104,24 @@ while (have_posts()) :
         <div class="shell section kiyo-policy-layout<?php echo $sections ? ' has-toc' : ''; ?>">
             <?php if ($sections) : ?>
                 <nav class="kiyo-policy-toc kiyo-policy-toc-desktop" aria-label="<?php echo esc_attr($toc_label); ?>">
+                    <?php if ($arabic_shipping) : ?><p class="kiyo-shipping-contents-kicker" lang="en">Contents</p><?php endif; ?>
                     <p class="kiyo-policy-toc-title"><?php echo esc_html($toc_label); ?></p>
                     <?php kiyo_content_print_policy_sections($sections); ?>
                 </nav>
-                <details class="kiyo-policy-toc kiyo-policy-toc-mobile">
-                    <summary><?php echo esc_html($toc_label); ?></summary>
-                    <nav aria-label="<?php echo esc_attr($toc_label); ?>">
-                        <?php kiyo_content_print_policy_sections($sections); ?>
-                    </nav>
-                </details>
+                <?php if (!$arabic_shipping) $mobile_toc(); ?>
             <?php endif; ?>
             <article class="kiyo-policy-editor">
                 <?php echo $content; // Rendered WordPress editor content, with heading anchors added above. ?>
+                <?php if ($arabic_shipping && !$protected) : ?>
+                    <h2 id="kiyo-shipping-order-help" class="kiyo-policy-section"><?php echo esc_html($shipping_help_heading); ?></h2>
+                    <p>ابعتلنا رقم الطلب علشان نقدر نساعدك.</p>
+                <?php endif; ?>
             </article>
         </div>
         <?php if (!$protected) : ?>
             <section class="section kiyo-content-banner">
                 <div class="shell">
-                    <?php if ($shipping) : ?>
+                    <?php if ($shipping && !$arabic_shipping) : ?>
                         <div>
                             <h2 id="kiyo-shipping-order-help" class="kiyo-policy-section"><?php echo esc_html($shipping_help_heading); ?></h2>
                             <p><?php kiyo_out('Send us your order number so we can help.', 'ابعتلنا رقم الطلب علشان نقدر نساعدك.'); ?></p>

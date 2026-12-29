@@ -13,6 +13,13 @@ on:
         description: 'Preview changes without uploading'
         type: boolean
         default: true
+      scope:
+        description: 'Files to deploy'
+        type: choice
+        options:
+          - full_theme
+          - arabic_shipping
+        default: full_theme
 
 permissions:
   contents: read
@@ -31,6 +38,7 @@ jobs:
       SSH_PORT: ${{ secrets.SSH_PORT }}
       SSH_USER: ${{ secrets.SSH_USER }}
       DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || github.event_name == 'push' && vars.AUTO_DEPLOY != 'true' }}
+      DEPLOY_SCOPE: ${{ inputs.scope || 'full_theme' }}
 
       SOURCE: wp-content/themes/kiyo-fresh/
       TARGET: /home/u257845679/domains/kiyoeg.com/public_html/wp-content/themes/kiyo-fresh/
@@ -70,6 +78,9 @@ jobs:
 
           if [ "$DRY_RUN" = "true" ]; then
             OPTIONS+=(--dry-run)
+          fi
+          if [ "$DEPLOY_SCOPE" = "arabic_shipping" ]; then
+            OPTIONS+=(--include='/assets/' --include='/assets/kiyo-content.css' --include='/page-kiyo-policy.php' --exclude='*')
           fi
 
           rsync -avz --itemize-changes \
