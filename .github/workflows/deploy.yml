@@ -1,0 +1,82 @@
+name: Deploy KIYO Theme
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'wp-content/themes/kiyo-fresh/**'
+
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Preview changes without uploading'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kiyo-production-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    env:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_PORT: ${{ secrets.SSH_PORT }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || github.event_name == 'push' && vars.AUTO_DEPLOY != 'true' }}
+
+      SOURCE: wp-content/themes/kiyo-fresh/
+      TARGET: /home/u257845679/domains/kiyoeg.com/public_html/wp-content/themes/kiyo-fresh/
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup SSH
+        env:
+          PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Validate source and connection
+        run: |
+          test -f "${SOURCE}style.css"
+
+          ssh -p "$SSH_PORT" \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            -o IdentitiesOnly=yes \
+            "$SSH_USER@$SSH_HOST" \
+            "test -f '${TARGET}style.css' && command -v rsync"
+
+      - name: Deploy theme
+        run: |
+          OPTIONS=()
+
+          if [ "$DRY_RUN" = "true" ]; then
+            OPTIONS+=(--dry-run)
+          fi
+
+          rsync -avz --itemize-changes \
+            "${OPTIONS[@]}" \
+            --exclude='.git/' \
+            --exclude='.env*' \
+            --exclude='node_modules/' \
+            -e "ssh -p $SSH_PORT -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes" \
+            "$SOURCE" \
+            "$SSH_USER@$SSH_HOST:$TARGET"
