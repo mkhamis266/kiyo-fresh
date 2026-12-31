@@ -116,9 +116,98 @@
     background: #e1f6f8;
     color: #00434c;
 }
-.kiyo-contact-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem; }
-.kiyo-contact-grid article { border:1px solid #d5e2e4;border-radius:18px;padding:1rem;background:#f2f7f7;overflow-wrap:anywhere; }
-.kiyo-contact-options { margin-block:2rem; }
+.kiyo-contact-reach {
+    background: #f1f7f7;
+    padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.kiyo-contact-reach-heading {
+    margin-block-end: 2rem;
+    text-align: center;
+}
+
+.kiyo-contact-reach-heading h2 {
+    margin-block: .75rem;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+}
+
+.kiyo-contact-reach-heading h2::after {
+    display: none;
+}
+
+.kiyo-contact-reach p {
+    margin: 0;
+    color: #536b73;
+}
+
+.kiyo-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.kiyo-contact-grid article {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .5rem;
+    padding: clamp(1rem, 2.5vw, 2rem) clamp(1rem, 2vw, 1.5rem);
+    border-radius: 1.75rem;
+    background: var(--paper);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.kiyo-contact-card-icon {
+    display: grid;
+    place-items: center;
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    margin-block-end: .75rem;
+    border-radius: 1rem;
+    background: #def5f7;
+}
+
+.kiyo-contact-card-icon svg {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+}
+
+.kiyo-contact-grid h3 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 800;
+}
+
+.kiyo-contact-grid .kiyo-contact-card-action {
+    display: grid;
+    place-items: center;
+    min-block-size: 2.75rem;
+    margin-block-start: auto;
+}
+
+.kiyo-contact-card-action:not(.button) {
+    padding-block-start: .75rem;
+}
+
+a.kiyo-contact-card-action:not(.button) {
+    font-weight: 800;
+    text-decoration: underline;
+}
+
+.kiyo-contact-card-action.button {
+    inline-size: 100%;
+}
+
+.kiyo-contact-grid article:has(.button) p {
+    margin-block-end: .5rem;
+}
+
+.kiyo-contact-options {
+    margin-block: 2rem;
+}
+
 @media (max-width: 650px) {
     .kiyo-contact-form {
         grid-template-columns: minmax(0, 1fr);
@@ -127,5 +216,11 @@
 
     .kiyo-contact-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    .kiyo-contact-grid {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
