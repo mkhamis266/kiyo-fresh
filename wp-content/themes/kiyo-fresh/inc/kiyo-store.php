@@ -882,6 +882,9 @@ add_filter('woocommerce_available_payment_gateways', function ($gateways) {
 
 add_filter('woocommerce_get_terms_and_conditions_checkbox_text', function ($text) {
     $returns = kiyo_store_policy_link('returns-exchange-policy');
+    if (kiyo_store_is_arabic_checkout()) {
+        $text = 'موافق على [terms]';
+    }
     if ($returns) {
         $text .= ' ' . sprintf(kiyo_text('and the %s', 'وسياسة %s'),
             '<a href="' . esc_url($returns) . '">' . esc_html(kiyo_text('returns and exchanges policy', 'الاسترجاع والاستبدال')) . '</a>');
@@ -892,6 +895,54 @@ add_filter('woocommerce_get_terms_and_conditions_checkbox_text', function ($text
 // Open the published, localized terms page from the checkout consent link.
 // WooCommerce keeps its checkbox and server-side consent validation.
 remove_action('woocommerce_checkout_terms_and_conditions', 'wc_terms_and_conditions_page_content', 30);
+
+function kiyo_store_is_arabic_checkout(): bool {
+    return is_rtl() && function_exists('is_checkout') && is_checkout() && !is_wc_endpoint_url();
+}
+
+add_action('template_redirect', function () {
+    if (kiyo_store_is_arabic_checkout()) {
+        remove_action('woocommerce_before_checkout_form', 'woocommerce_checkout_coupon_form', 10);
+        add_action('woocommerce_after_checkout_form', 'woocommerce_checkout_coupon_form', 20);
+    }
+});
+
+add_filter('woocommerce_terms_and_conditions_page_id', function ($page_id) {
+    if ($page_id || !kiyo_store_is_arabic_checkout()) return $page_id;
+
+    $page = kiyo_content_find_policy_page('terms');
+    if (!$page || !kiyo_localized_page_link($page->ID)) return $page_id;
+
+    return function_exists('pll_get_post')
+        ? (int) pll_get_post($page->ID)
+        : (int) apply_filters('wpml_object_id', $page->ID, 'page', false);
+});
+
+add_filter('pre_option_woocommerce_ship_to_destination', function ($value) {
+    return kiyo_store_is_arabic_checkout() ? 'billing_only' : $value;
+});
+
+add_filter('woocommerce_get_country_locale', function ($locale) {
+    if (!kiyo_store_is_arabic_checkout()) return $locale;
+
+    $delivery_fields = [
+        'phone' => ['label' => 'رقم الموبايل', 'priority' => 15, 'required' => true],
+        'state' => ['label' => 'المحافظة', 'priority' => 45, 'required' => true],
+        'city' => ['label' => 'المدينة / المنطقة', 'priority' => 46],
+        'address_1' => ['label' => 'العنوان بالتفصيل', 'priority' => 60],
+    ];
+    foreach ($delivery_fields as $key => $field) {
+        $locale['EG'][$key] = array_replace($locale['EG'][$key] ?? [], $field);
+    }
+    return $locale;
+});
+
+add_filter('woocommerce_get_privacy_policy_text', function ($text, $type) {
+    if ($type === 'checkout' && $text && kiyo_store_is_arabic_checkout()) {
+        return 'بنستخدم بياناتك لتجهيز طلبك وتوصيله وفقًا لـ[privacy_policy].';
+    }
+    return $text;
+}, 10, 2);
 
 add_filter('woocommerce_checkout_fields', function ($fields) {
     foreach (['billing_phone' => 15, 'billing_state' => 45, 'billing_city' => 46] as $field => $priority) {
@@ -918,6 +969,22 @@ add_filter('woocommerce_checkout_fields', function ($fields) {
         if (!isset($fields['billing'][$key])) continue;
         if ($label !== '') $fields['billing'][$key]['label'] = $label;
         $fields['billing'][$key]['placeholder'] = $placeholder;
+    }
+    if (kiyo_store_is_arabic_checkout()) {
+        if (isset($fields['billing']['billing_phone'])) {
+            $fields['billing']['billing_phone']['required'] = true;
+            unset($fields['billing']['billing_phone']['label_class']);
+        }
+        if (isset($fields['billing']['billing_address_1'])) {
+            $fields['billing']['billing_address_1']['priority'] = 60;
+        }
+        unset($fields['billing']['billing_address_2']);
+
+        if (isset($fields['billing']['billing_email'])
+            && !WC()->checkout()->is_registration_enabled()
+            && !WC()->checkout()->is_registration_required()) {
+            $fields['billing']['billing_email']['required'] = false;
+        }
     }
     if (isset($fields['order']['order_comments'])) {
         $fields['order']['order_comments']['label'] = kiyo_text('Order notes', 'ملاحظات على الطلب');

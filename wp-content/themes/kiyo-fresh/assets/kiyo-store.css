@@ -678,6 +678,13 @@
     font-size: .9rem;
 }
 .kiyo-checkout-delivery-heading p { color: #566d72; margin-block: 0 .85rem; }
+[dir="rtl"] .kiyo-checkout-layout .woocommerce-additional-fields > h3 { display: none; }
+[dir="rtl"] .kiyo-checkout-layout + .woocommerce-form-coupon-toggle {
+    margin-block-start: 1.5rem;
+}
+[dir="rtl"] .woocommerce-checkout .shell:has(.kiyo-checkout-layout) {
+    width: min(1280px, calc(100% - clamp(2rem, 5vw, 4rem)));
+}
 .woocommerce-checkout form.checkout #customer_details {
     min-width: 0;
     padding: clamp(1rem, 3vw, 2rem);
