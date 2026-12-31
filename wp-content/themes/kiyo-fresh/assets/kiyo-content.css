@@ -246,19 +246,36 @@
 }
 
 .kiyo-policy-shipping-ar .kiyo-policy-related-section {
-  padding-block-start: 1.75rem;
+  padding-block: 1.75rem clamp(2.5rem, 5vw, 4.5rem);
 }
 
 .kiyo-policy-shipping-ar .kiyo-policy-related-section h2 {
-  font-size: 1rem;
+  margin-block: 0 1rem;
+  color: #03434b;
+  font-size: 1.125rem;
+}
+
+.kiyo-policy-shipping-ar .kiyo-policy-related {
+  gap: 1rem;
+  margin: 0;
 }
 
 .kiyo-policy-shipping-ar .kiyo-policy-related a {
   display: flex;
   justify-content: space-between;
   gap: .75rem;
+  min-block-size: 4.5rem;
+  padding-inline: clamp(1rem, 2vw, 1.75rem);
   border: 1px solid var(--kiyo-content-line);
+  border-radius: 1.5rem;
   background: #fff;
+  color: #03434b;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.kiyo-policy-shipping-ar .kiyo-policy-related a:hover {
+  border-color: currentColor;
 }
 
 .kiyo-policy-shipping-ar .kiyo-policy-related a::after {

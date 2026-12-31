@@ -53,9 +53,21 @@ while (have_posts()) :
     };
     $whatsapp_url = function_exists('kiyo_whatsapp_url') ? kiyo_whatsapp_url() : get_theme_mod('kiyo_whatsapp');
     $help_url = $whatsapp_url ?: ((function_exists('kiyo_contact_url') ? kiyo_contact_url() : '') ?: '#contact');
-    $other_policies = array_filter(kiyo_content_policy_urls(), static function ($policy) {
-        return $policy['url'] !== get_permalink();
-    });
+    $other_policies = [];
+    if (!$protected && $arabic_shipping) {
+        foreach (kiyo_content_policy_definitions() as $key => [, $label]) {
+            if ($key === $policy_key) {
+                continue;
+            }
+            $page = kiyo_content_find_policy_page($key);
+            $url = $page ? kiyo_localized_page_link($page->ID) : '';
+            if ($url) {
+                $other_policies[] = ['label' => $label, 'url' => $url];
+            }
+        }
+    } elseif (!$protected) {
+        $other_policies = array_diff_key(kiyo_content_policy_urls(), [$policy_key => true]);
+    }
     ?>
     <main id="main" class="kiyo-content kiyo-policy<?php echo $featured_policy ? ' kiyo-policy-featured' : ''; ?><?php echo $returns ? ' kiyo-policy-returns' : ''; ?><?php echo $arabic_shipping ? ' kiyo-policy-shipping-ar' : ''; ?>">
         <header class="kiyo-page-header">
