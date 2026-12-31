@@ -80,7 +80,14 @@ jobs:
             OPTIONS+=(--dry-run)
           fi
           if [ "$DEPLOY_SCOPE" = "arabic_shipping" ]; then
-            OPTIONS+=(--include='/assets/' --include='/assets/kiyo-content.css' --include='/page-kiyo-policy.php' --exclude='*')
+            OPTIONS+=(
+              --include='/assets/'
+              --include='/assets/kiyo-content.css'
+              --include='/inc/'
+              --include='/inc/kiyo-policy-copy.php'
+              --include='/page-kiyo-policy.php'
+              --exclude='*'
+            )
           fi
 
           rsync -avz --itemize-changes \
