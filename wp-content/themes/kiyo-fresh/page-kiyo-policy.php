@@ -51,22 +51,18 @@ while (have_posts()) :
         </details>
         <?php
     };
-    $whatsapp_url = function_exists('kiyo_whatsapp_url') ? kiyo_whatsapp_url() : get_theme_mod('kiyo_whatsapp');
-    $help_url = $whatsapp_url ?: ((function_exists('kiyo_contact_url') ? kiyo_contact_url() : '') ?: '#contact');
     $other_policies = [];
-    if (!$protected && $arabic_shipping) {
-        foreach (kiyo_content_policy_definitions() as $key => [, $label]) {
+    if (!$protected) {
+        foreach (kiyo_content_policy_definitions() as $key => $labels) {
             if ($key === $policy_key) {
                 continue;
             }
             $page = kiyo_content_find_policy_page($key);
             $url = $page ? kiyo_localized_page_link($page->ID) : '';
             if ($url) {
-                $other_policies[] = ['label' => $label, 'url' => $url];
+                $other_policies[] = ['label' => kiyo_text(...$labels), 'url' => $url];
             }
         }
-    } elseif (!$protected) {
-        $other_policies = array_diff_key(kiyo_content_policy_urls(), [$policy_key => true]);
     }
     ?>
     <main id="main" class="kiyo-content kiyo-policy<?php echo $featured_policy ? ' kiyo-policy-featured' : ''; ?><?php echo $returns ? ' kiyo-policy-returns' : ''; ?><?php echo $arabic_shipping ? ' kiyo-policy-shipping-ar' : ''; ?>">
@@ -124,40 +120,17 @@ while (have_posts()) :
             <?php endif; ?>
             <article class="kiyo-policy-editor">
                 <?php echo $content; // Rendered WordPress editor content, with heading anchors added above. ?>
-                <?php if ($arabic_shipping && !$protected) : ?>
+                <?php if ($shipping_help_heading !== '') : ?>
                     <h2 id="kiyo-shipping-order-help" class="kiyo-policy-section"><?php echo esc_html($shipping_help_heading); ?></h2>
-                    <p><?php echo esc_html($whatsapp_url ? 'كلّمنا على واتساب وفريقنا هيساعدك.' : 'تواصل معانا برقم الطلب وفريقنا هيساعدك.'); ?></p>
+                    <p><?php kiyo_out('Send us your order number so we can help.', 'ابعتلنا رقم الطلب علشان نقدر نساعدك.'); ?></p>
                 <?php endif; ?>
             </article>
         </div>
         <?php if (!$protected) : ?>
-            <section class="section kiyo-content-banner">
-                <div class="shell">
-                    <?php if ($shipping && !$arabic_shipping) : ?>
-                        <div>
-                            <h2 id="kiyo-shipping-order-help" class="kiyo-policy-section"><?php echo esc_html($shipping_help_heading); ?></h2>
-                            <p><?php kiyo_out('Send us your order number so we can help.', 'ابعتلنا رقم الطلب علشان نقدر نساعدك.'); ?></p>
-                        </div>
-                    <?php elseif ($featured_policy) : ?>
-                        <div>
-                            <h2><?php kiyo_out('Need help?', 'محتاج مساعدة؟'); ?></h2>
-                            <p>
-                                <?php $whatsapp_url
-                                    ? kiyo_out('Message us on WhatsApp and our team will get back to you.', 'كلّمنا على واتساب، وفريقنا هيرد عليك.')
-                                    : kiyo_out('Get in touch and our team will get back to you.', 'تواصل معانا، وفريقنا هيرد عليك.'); ?>
-                            </p>
-                        </div>
-                    <?php else : ?>
-                        <h2><?php kiyo_out('Need help?', 'محتاج مساعدة؟'); ?></h2>
-                    <?php endif; ?>
-                    <a class="button" href="<?php echo esc_url($help_url); ?>">
-                        <?php $featured_policy && $whatsapp_url ? kiyo_out('Message us on WhatsApp', 'كلّمنا على واتساب') : kiyo_out('Contact us', 'تواصل معانا'); ?>
-                    </a>
-                </div>
-            </section>
+            <?php get_template_part('template-parts/help-banner'); ?>
             <?php if ($other_policies) : ?>
                 <section class="shell section kiyo-policy-related-section">
-                    <h2><?php kiyo_out('Other policies', $arabic_shipping ? 'سياسات تانية' : 'السياسات التانية'); ?></h2>
+                    <h2><?php kiyo_out('Other policies', 'سياسات تانية'); ?></h2>
                     <ul class="kiyo-content-cards kiyo-policy-related">
                         <?php foreach ($other_policies as $policy) : ?>
                             <li><a href="<?php echo esc_url($policy['url']); ?>"><?php echo esc_html($policy['label']); ?></a></li>
