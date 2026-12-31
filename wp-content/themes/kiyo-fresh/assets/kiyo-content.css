@@ -205,6 +205,67 @@
   --shipping-gutter: 2rem;
 }
 
+.kiyo-policy-shipping-ar .kiyo-content-banner {
+  padding-block: 0;
+  background: transparent;
+}
+
+.kiyo-policy-shipping-ar .kiyo-content-banner .shell,
+.kiyo-policy-shipping-ar .kiyo-policy-related-section {
+  inline-size: min(90rem, calc(100% - 2 * var(--shipping-gutter)));
+  max-inline-size: none;
+}
+
+.kiyo-policy-shipping-ar .kiyo-content-banner .shell {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: clamp(1.5rem, 3vw, 2.25rem);
+  background: #03434b;
+  color: #fff;
+}
+
+.kiyo-policy-shipping-ar .kiyo-content-banner h2 {
+  color: inherit;
+  font-size: 1.5rem;
+}
+
+.kiyo-policy-shipping-ar .kiyo-content-banner p {
+  color: #e1f6f8;
+}
+
+.kiyo-policy-shipping-ar .kiyo-content-banner .button {
+  min-block-size: 3.5rem;
+  padding-inline: 2rem;
+  border-color: transparent;
+  border-radius: 999px;
+  background: #ff854b;
+  color: #092f35;
+}
+
+.kiyo-policy-shipping-ar .kiyo-content-banner .button:hover {
+  background: #ff9c70;
+}
+
+.kiyo-policy-shipping-ar .kiyo-policy-related-section {
+  padding-block-start: 1.75rem;
+}
+
+.kiyo-policy-shipping-ar .kiyo-policy-related-section h2 {
+  font-size: 1rem;
+}
+
+.kiyo-policy-shipping-ar .kiyo-policy-related a {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  border: 1px solid var(--kiyo-content-line);
+  background: #fff;
+}
+
+.kiyo-policy-shipping-ar .kiyo-policy-related a::after {
+  content: '←' / '';
+  color: #bb502a;
+}
+
 .kiyo-policy-shipping-ar .kiyo-page-header {
   margin-block-start: 1.625rem;
   padding-block: 4rem 3.5rem;

@@ -155,22 +155,31 @@ function kiyo_shipping_policy_copy(): array {
     $standard = $rates ? wc_format_localized_price($rates['egypt']) : '';
     $alexandria = $rates ? wc_format_localized_price($rates['alexandria']) : '';
     $fee_en = $rates ? "Shipping to Alexandria costs EGP $alexandria. Shipping to other governorates costs EGP $standard. " : '';
-    $fee_ar = $rates ? "الشحن لباقي المحافظات $standard جنيه، وللإسكندرية $alexandria جنيه. " : '';
+    $fee_ar = $rates
+        ? "مصاريف الشحن $standard جنيه، و$alexandria جنيه للإسكندرية، وبتظهر قبل ما تأكّد الطلب."
+        : 'مصاريف الشحن بتتحسب حسب عنوان التوصيل وبتظهر قبل ما تأكّد الطلب.';
 
     return [
         ['Fast, reliable delivery is part of the experience. And clean shoes shouldn\'t have to wait.', 'التوصيل السريع والموثوق جزء من التجربة. وكوتشي نضيف مينفعش يستنى.'],
         [
-            ['Cairo, Giza and Alexandria', 'القاهرة والجيزة والإسكندرية', '2–5 business days', '٢–٥ أيام عمل'],
-            ['Other governorates', 'باقي المحافظات', '2–7 business days', '٢–٧ أيام عمل'],
+            ['Cairo, Giza and Alexandria', 'القاهرة والجيزة والإسكندرية (أيام عمل)', '2–5 business days', '2–5 أيام'],
+            ['Other governorates', 'باقي المحافظات (أيام عمل)', '2–7 business days', '2–7 أيام'],
             $rates
-                ? ["EGP $alexandria for Alexandria, EGP $standard elsewhere", "$alexandria جنيه للإسكندرية و$standard جنيه لباقي المحافظات", 'Shipping fees', 'مصاريف الشحن']
+                ? ["EGP $alexandria for Alexandria, EGP $standard elsewhere", "الشحن، و$alexandria جنيه للإسكندرية", 'Shipping fees', "$standard جنيه"]
                 : ['Shown at checkout', 'بتظهر قبل تأكيد الطلب', 'Shipping fees', 'مصاريف الشحن'],
         ],
         [
-            ['Delivery times', 'مواعيد التوصيل', 'Estimated delivery takes 2–5 business days in Cairo, Giza and Alexandria, and 2–7 business days in other governorates.', 'المدة المتوقعة للتوصيل من ٢ لـ٥ أيام عمل في القاهرة والجيزة والإسكندرية، ومن ٢ لـ٧ أيام عمل في باقي المحافظات.'],
-            ['Shipping fees', 'مصاريف الشحن', $fee_en . 'Enter your delivery address at checkout to see the shipping fee before you confirm your order. Cash on delivery is shown at checkout when available.', $fee_ar . 'اكتب عنوان التوصيل علشان تشوف مصاريف الشحن قبل ما تأكّد الطلب. لو الدفع عند الاستلام متاح لطلبك، هتلاقيه ضمن طرق الدفع.'],
+            ['Delivery times', 'مواعيد التوصيل', 'Estimated delivery takes 2–5 business days in Cairo, Giza and Alexandria, and 2–7 business days in other governorates.', [
+                'القاهرة والجيزة والإسكندرية: من 2 لـ 5 أيام عمل.',
+                'باقي المحافظات: من 2 لـ 7 أيام عمل.',
+                'دي أقصى مدة متوقعة، وطلبك ممكن يوصل أسرع.',
+            ]],
+            ['Shipping fees', 'مصاريف الشحن', $fee_en . 'Enter your delivery address at checkout to see the shipping fee before you confirm your order. Cash on delivery is shown at checkout when available.', [
+                $fee_ar . ' بنحاول نخلّي تكلفة التوصيل أقل ما يمكن.',
+                'لو الدفع عند الاستلام متاح لطلبك، هتلاقيه ضمن طرق الدفع.',
+            ]],
             ['Order updates', 'تحديثات الطلب', 'Once your order is confirmed and shipped, you may receive a message with an order update or tracking details, so you can follow your shipment.', 'بعد ما طلبك يتأكد ويتشحن، ممكن توصلك رسالة بتحديث الطلب أو بيانات التتبّع، علشان تتابع شحنتك.'],
-            ["If delivery doesn't happen", 'لو التوصيل ماتمّش', 'If the courier cannot reach you, they may call or make another delivery attempt. If you need help, contact us with your order number.', 'لو المندوب ما قدرش يوصلك، ممكن يتصل بيك أو يحاول يوصّل الطلب مرة تانية. لو محتاج مساعدة، كلّمنا برقم الطلب.'],
+            ["If delivery doesn't happen", 'لو التوصيل ماتمّش', 'If the courier cannot reach you, they may call or make another delivery attempt. If you need help, contact us with your order number.', 'لو مندوب الشحن ماقدرش يوصلّك، ممكن يحاول تاني أو يتصل بيك علشان تتفقوا على وقت مناسب.'],
         ],
     ];
 }

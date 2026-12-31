@@ -114,7 +114,7 @@ while (have_posts()) :
                 <?php echo $content; // Rendered WordPress editor content, with heading anchors added above. ?>
                 <?php if ($arabic_shipping && !$protected) : ?>
                     <h2 id="kiyo-shipping-order-help" class="kiyo-policy-section"><?php echo esc_html($shipping_help_heading); ?></h2>
-                    <p>ابعتلنا رقم الطلب علشان نقدر نساعدك.</p>
+                    <p><?php echo esc_html($whatsapp_url ? 'كلّمنا على واتساب وفريقنا هيساعدك.' : 'تواصل معانا برقم الطلب وفريقنا هيساعدك.'); ?></p>
                 <?php endif; ?>
             </article>
         </div>
@@ -144,8 +144,8 @@ while (have_posts()) :
                 </div>
             </section>
             <?php if ($other_policies) : ?>
-                <section class="shell section">
-                    <h2><?php kiyo_out('Other policies', 'السياسات التانية'); ?></h2>
+                <section class="shell section kiyo-policy-related-section">
+                    <h2><?php kiyo_out('Other policies', $arabic_shipping ? 'سياسات تانية' : 'السياسات التانية'); ?></h2>
                     <ul class="kiyo-content-cards kiyo-policy-related">
                         <?php foreach ($other_policies as $policy) : ?>
                             <li><a href="<?php echo esc_url($policy['url']); ?>"><?php echo esc_html($policy['label']); ?></a></li>
